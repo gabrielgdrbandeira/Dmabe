@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       
       return NextResponse.json(
         { 
-          error: 'Serviço de email não configurado. Por favor, entre em contato diretamente pelo WhatsApp: (31) 99585-2345'
+          error: 'Serviço de email não configurado. Por favor, entre em contato diretamente pelo WhatsApp: (31) 3517-4444'
         },
         { status: 500 }
       )
@@ -99,13 +99,13 @@ Esta mensagem foi enviada através do formulário de contato do site.
   } catch (error) {
     console.error('Erro ao enviar email:', error)
     
-    let errorMessage = 'Erro ao enviar mensagem. Por favor, tente novamente ou entre em contato pelo WhatsApp: (31) 99585-2345'
+    let errorMessage = 'Erro ao enviar mensagem. Por favor, tente novamente ou entre em contato pelo WhatsApp: (31) 3517-4444'
     
     if (error instanceof Error) {
       if (error.message.includes('WhatsApp') || error.message.includes('tente novamente')) {
         errorMessage = error.message
       } else {
-        errorMessage = 'Erro ao enviar mensagem. Por favor, tente novamente ou entre em contato pelo WhatsApp: (31) 99585-2345'
+        errorMessage = 'Erro ao enviar mensagem. Por favor, tente novamente ou entre em contato pelo WhatsApp: (31) 3517-4444'
       }
     }
     

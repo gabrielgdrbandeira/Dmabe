@@ -1,9 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  output: 'export',
   images: {
     domains: [],
-    unoptimized: false,
+    // Necessário para export estático com next/image
+    unoptimized: true,
   },
 }
 

@@ -45,7 +45,7 @@ export default function Hero() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-12">
             <a
-              href="https://wa.me/5531995852345"
+              href="https://wa.me/553135174444"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center space-x-3 bg-green-500 hover:bg-green-600 px-10 py-4 rounded-xl transition-all font-semibold shadow-2xl hover:shadow-green-500/50 transform hover:-translate-y-1 text-sm md:text-base"

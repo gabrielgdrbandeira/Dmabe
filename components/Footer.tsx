@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { FaWhatsapp, FaInstagram } from 'react-icons/fa'
+import { FaWhatsapp, FaInstagram, FaFacebook } from 'react-icons/fa'
 import Image from 'next/image'
 
 export default function Footer() {
@@ -59,7 +59,7 @@ export default function Footer() {
               Gestão de Benefícios Empresariais
             </p>
             <a
-              href="https://wa.me/5531995852345"
+              href="https://wa.me/553135174444"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg transition-colors text-sm md:text-base"
@@ -108,8 +108,8 @@ export default function Footer() {
               </li>
               <li>
                 <p className="text-gray-neutral">WhatsApp:</p>
-                <a href="https://wa.me/5531995852345" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                  (31) 99585-2345
+                <a href="https://wa.me/553135174444" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                  (31) 3517-4444
                 </a>
                 <br />
                 <a href="https://wa.me/5531995852423" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
@@ -141,7 +141,16 @@ export default function Footer() {
                 <FaInstagram className="text-lg" />
               </a>
               <a
-                href="https://wa.me/5531995852345"
+                href="https://www.facebook.com/share/1AFPk8rELR/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition-colors"
+                aria-label="Facebook"
+              >
+                <FaFacebook className="text-lg" />
+              </a>
+              <a
+                href="https://wa.me/553135174444"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-green-500 text-white p-3 rounded-lg hover:bg-green-600 transition-colors"

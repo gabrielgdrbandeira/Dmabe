@@ -1,10 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { FaEnvelope, FaPhone, FaWhatsapp, FaMapMarkerAlt, FaClock } from 'react-icons/fa'
-import { FaInstagram } from 'react-icons/fa'
+import { useRouter } from 'next/navigation'
+import { FaEnvelope, FaPhone, FaWhatsapp, FaMapMarkerAlt, FaClock, FaInstagram, FaFacebook } from 'react-icons/fa'
 
 export default function ContactContent() {
+  const router = useRouter()
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [formMessage, setFormMessage] = useState('')
 
@@ -23,7 +24,20 @@ export default function ContactContent() {
     }
 
     try {
-      const response = await fetch('/api/contact', {
+      // Determinar URL do endpoint PHP
+      // Em produção, será o domínio do site + /mail.php
+      // Em desenvolvimento, pode usar um proxy ou configurar manualmente
+      const isDevelopment = process.env.NODE_ENV === 'development'
+      const phpEndpoint = isDevelopment 
+        ? 'http://localhost/mail.php' // Ajuste conforme necessário para desenvolvimento
+        : '/mail.php' // Em produção, será relativo ao domínio
+
+      // Se estiver em produção estática, usar URL absoluta
+      const endpoint = typeof window !== 'undefined' && window.location.origin 
+        ? `${window.location.origin}/mail.php`
+        : phpEndpoint
+
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -33,27 +47,18 @@ export default function ContactContent() {
 
       const result = await response.json()
 
-      if (!response.ok) {
+      if (!response.ok || !result.success) {
         throw new Error(result.error || 'Erro ao enviar mensagem')
       }
 
-      setFormStatus('success')
-      setFormMessage('Mensagem enviada com sucesso! Entraremos em contato em breve.')
-      
-      // Limpa o formulário
-      e.currentTarget.reset()
-      
-      // Reseta o status após 5 segundos
-      setTimeout(() => {
-        setFormStatus('idle')
-        setFormMessage('')
-      }, 5000)
+      // Redirecionar para página de obrigado
+      router.push('/obrigado')
     } catch (error) {
       setFormStatus('error')
       setFormMessage(
         error instanceof Error 
           ? error.message 
-          : 'Erro ao enviar mensagem. Por favor, tente novamente ou entre em contato pelo WhatsApp: (31) 99585-2345'
+          : 'Erro ao enviar mensagem. Por favor, tente novamente ou entre em contato pelo WhatsApp: (31) 3517-4444'
       )
     }
   }
@@ -129,12 +134,12 @@ export default function ContactContent() {
                   <div>
                     <p className="font-semibold text-primary text-base md:text-lg">WhatsApp</p>
                     <a
-                      href="https://wa.me/5531995852345"
+                      href="https://wa.me/553135174444"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-primary hover:text-primary-700 text-sm md:text-base block"
                     >
-                      (31) 99585-2345
+                      (31) 3517-4444
                     </a>
                     <a
                       href="https://wa.me/5531995852423"
@@ -162,8 +167,7 @@ export default function ContactContent() {
                   <div>
                     <p className="font-semibold text-primary">Atendimento</p>
                     <p className="text-gray-neutral text-sm md:text-base">
-                      De segunda à sexta-feira em dias úteis,
-                      das 9h00 às 18h00.
+                      De segunda a sexta - de 08:30 hs às 17:30 hs
                     </p>
                   </div>
                 </div>
@@ -186,7 +190,16 @@ export default function ContactContent() {
                   <FaInstagram className="text-xl" />
                 </a>
                 <a
-                  href="https://wa.me/5531995852345"
+                  href="https://www.facebook.com/share/1AFPk8rELR/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition-colors"
+                  aria-label="Facebook"
+                >
+                  <FaFacebook className="text-xl" />
+                </a>
+                <a
+                  href="https://wa.me/553135174444"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-green-500 text-white p-3 rounded-lg hover:bg-green-600 transition-colors"
@@ -206,7 +219,7 @@ export default function ContactContent() {
                 Fale com nossa equipe e receba um atendimento especializado.
               </p>
               <a
-                href="https://wa.me/5531995852345"
+                href="https://wa.me/553135174444"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg transition-colors text-sm md:text-base font-medium"
